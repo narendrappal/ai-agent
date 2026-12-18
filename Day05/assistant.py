@@ -29,6 +29,7 @@ while True:
         print("\nAI:",tools_result)
         continue
     text = user_input.lower()
+    prompt = user_input
     if text.startswith("summarize"):
         filename = user_input[10:].strip()
         print(filename)
@@ -50,15 +51,17 @@ while True:
     if user_input.lower() == "quit":
         print("\n AI: Goodbye!")
         break
+    # Send the full prompt (with document + rules) for this turn only
+    response = client.chat.completions.create(
+        model=os.getenv("MODEL"),
+        messages=messages + [{"role":"user","content":prompt}]
+    )
+    # Save only what the user typed, so document rules don't leak into later questions
     messages.append(
         {
             "role":"user",
-            "content":prompt
+            "content":user_input
         }
-    )
-    response = client.chat.completions.create(
-        model=os.getenv("MODEL"),
-        messages=messages
     )
     result = response.choices[0].message.content
     print("\nAI: ",result)
