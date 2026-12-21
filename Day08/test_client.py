@@ -17,9 +17,9 @@ async def main():
 
         print()
 
-        result = await execute_tool(client, "generate_password", {"length": 12})
+        result = await execute_tool(client, "roll_dice")
 
-        print("Generated Password:", result.content[0].text)
+        print("Dice Result:", result.content[0].text)
     finally:
         await disconnect(client)
 
