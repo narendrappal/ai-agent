@@ -1,4 +1,4 @@
-from state import *
+from Day09.agent.state import *
 
 state = create_state(
     "Generate a password and tell me the current time."
